@@ -61,7 +61,7 @@ class Rhythm(MusicMode):
                 ' |  ♩  | ' * 8,
                 *[self.random_color() for _ in range(8)]
             ),
-            ringer(
+            buzzer(
                 ' |  𝄻  | ' * 7 + 
                 ' |  𝄽 𝄽 𝄽 ' + ('𝅘𝅥𝅲' if bell else '𝅁')
             ),
@@ -70,7 +70,7 @@ class Rhythm(MusicMode):
     def buzzer_measure(self) -> Section:
         # 𝅝 𝅗𝅥 ♩ ♪ 𝅘𝅥𝅯 𝅘𝅥𝅰 𝄻 𝄼 𝄽 𝄾 𝄿 𝅀
         return section(
-            buzzer(' |  𝄾 𝅘𝅥𝅯 𝄿   ♪ 𝄾   ♪ 𝄾   𝅘𝅥𝅯 𝄿 𝅘𝅥𝅯 𝄿  | '),
+            ringer(' |  𝄾 𝅘𝅥𝅯 𝄿   ♪ 𝄾   ♪ 𝄾   𝅘𝅥𝅯 𝄿 𝅘𝅥𝅯 𝄿  | '),
             # part(
             #     measure(
             #         # 1
@@ -97,7 +97,7 @@ class Rhythm(MusicMode):
     def ringer_measure(self) -> Section:
         # 𝅝 𝅗𝅥 ♩ ♪ 𝅘𝅥𝅯 𝅘𝅥𝅰 𝄻 𝄼 𝄽 𝄾 𝄿 𝅀
         return section(
-            ringer(
+            buzzer(
                 ' |  𝅗𝅥 𝄼  | ',
             ),
             # actions(
