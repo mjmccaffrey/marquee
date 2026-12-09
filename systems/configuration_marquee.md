@@ -99,7 +99,7 @@ sudo apt install git
 * Game RJ-45 on main body
 * * OrangeWhite: IO21
 * * Orange: GND
-* * GreenWhite: GND
+* * GreenWhite: -5V
 * * Green: 5V
 * * BrownWhite: IO17
 * * Brown: IO4

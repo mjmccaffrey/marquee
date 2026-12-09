@@ -14,7 +14,6 @@ from devices.bulb import (
     Hue_BR30_Enhanced_Color, 
 )
 from devices.button import Button, LightedButton
-from devices.deviceset import DeviceSet
 from devices.hue import HueBridge, http, http_mock
 from devices.joystick import Joystick
 from devices.lightcontroller import ChannelGroup

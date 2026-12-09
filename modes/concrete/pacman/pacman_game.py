@@ -17,7 +17,7 @@ from ...abstract.gamemode import (
 from . import pacman_assets as assets
 from .pacman_assets import (
     Dot, Fruit, Ghost, GhostState, PacMan, Pinky, Blinky, 
-    passage_maze, Sound,
+    passage_board, Sound,
     render_ghost_and_ghost, render_pacman_and_ghost,
 )
 from schemas import ControlName, DeviceName
@@ -53,7 +53,7 @@ class PacManGame(GameMode):
         """Initialize board and characters."""
         super().__post_init__()
         self.pacman_coord = 7
-        self.fruit_coord = 13 if self.maze == passage_maze else 7
+        self.fruit_coord = 13 if self.board == passage_board else 7
         assert self.lights.gamut is not None  # Lights are color.
         RGB.adjust_incomplete_colors(self.lights.gamut)
         self.init_sound()
@@ -124,7 +124,7 @@ class PacManGame(GameMode):
         super().init_level()
         joystick: Joystick = self.devices[DeviceName.JOYSTICK.value]
         joystick.reset()
-        for index in self.maze.keys():
+        for index in self.board.keys():
             dot = self.register_entity(
                 Dot(game=self, name=f"dot_{index}")
             )
@@ -210,14 +210,14 @@ class PacManGame(GameMode):
         self.schedule(due=2.0, action=partial(self.play_level))
 
     def post_level_0_state(self) -> None:
-        """Play music. Blink all maze lights. Start level 1."""
+        """Play music. Blink all board lights. Start level 1."""
         self.sounds[Sound.SIREN].stop()
         self.play_sound(Sound.INTERMISSION)
         for i, c in zip(range(4), cycle((Colors.WHITE, Colors.BLUE))):
             kwargs = dict(
                 color=c, 
                 transition=0, 
-                # group='0.15' if self.maze == passage_maze else '0.12'
+                # group='0.15' if self.board == passage_board else '0.12'
             )
             if i == 0:
                 kwargs |= dict(on=True)
@@ -314,7 +314,7 @@ class PacManGame(GameMode):
 
     @override
     def square_rendition(self, entities: EntityGroup) -> SubEntity:
-        """Return entity to render given contents of maze square."""
+        """Return entity to render given contents of board square."""
         if not entities:
             return render_empty
         if (

@@ -10,7 +10,7 @@ from typing_extensions import override
 from devices.color import Color, Colors, RGB
 from devices.joystick import Joystick
 from ...abstract.gamemode import (
-    Character, Entity, GameMode, Maze, Square, SpecialRender,
+    Character, Entity, GameMode, BoardTemplate, Square, SpecialRender,
 )
 
 log = logging.getLogger('marquee.' + __name__)
@@ -58,12 +58,12 @@ class PacMan(Character):
     turn_priority: ClassVar[int] = 1
 
     def next_coord(self):
-        """Next square, based on joystick and maze."""
+        """Next square, based on joystick and board."""
         dir = self.joystick.direction
         if dir is None:
             return
         assert self.coord is not None
-        return getattr(self.game.maze[self.coord], dir, None)
+        return getattr(self.game.board[self.coord], dir, None)
 
     @override
     def execute(self):
@@ -86,6 +86,7 @@ class Sound(StrEnum):
     EXTRAPAC = auto()
     INTERMISSION = auto()
     SIREN = auto()
+
 
 class GhostState(StrEnum):
     WAITING = auto()
@@ -118,7 +119,7 @@ class Ghost(Character, ABC):
             self.change_state(GhostState.EMERGING)
 
     def emerging(self) -> None:
-        """Entering maze after short delay and 
+        """Entering board after short delay and 
            as soon as top 2 rows
            do not have PacMan or another Ghost."""
         if self.game.tick < self.emerge_ticks:
@@ -133,11 +134,11 @@ class Ghost(Character, ABC):
             self.change_state(GhostState.CHASING)
 
     def chasing(self) -> None:
-        """In maze and chasing PacMan."""
+        """In board and chasing PacMan."""
         if self.game.tick % 2:
             return
         assert self.coord is not None
-        coord = (self.coord + self.direction) % len(base_maze)
+        coord = (self.coord + self.direction) % len(base_board)
         self.game.move_character(self, coord)
 
     @override
@@ -192,7 +193,7 @@ render_pacman_and_ghost = SpecialRender(
 )
 
 
-base_maze: Maze = {
+base_board: BoardTemplate = {
     0: Square(
         right=1, upright=1, downright=1,
         left=11, down=11, downleft=11,
@@ -254,7 +255,7 @@ base_maze: Maze = {
         left=None, upleft=None,
     ),
 }
-passage_maze: Maze = base_maze | {
+passage_board: BoardTemplate = base_board | {
     4: Square(
         up=3, upright=3,
         down=5, downright=5,

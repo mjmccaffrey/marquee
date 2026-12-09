@@ -55,20 +55,20 @@ class Character(Entity, ABC):
 
 @dataclass(kw_only=True)
 class Square:
-    left: int | None
-    right: int | None
-    up: int | None
-    down: int | None
-    upleft: int | None
-    downleft: int | None
-    upright: int | None
-    downright: int | None
+    left: int | None = None
+    right: int | None = None
+    up: int | None = None
+    down: int | None = None
+    upleft: int | None = None
+    downleft: int | None = None
+    upright: int | None = None
+    downright: int | None = None
 
 
 Board = dict[int, 'EntityGroup']
 EntityGroup = dict[type[Entity], Entity]
 BoardRendition = tuple[SubEntity, ...]
-Maze = dict[int, Square]
+BoardTemplate = dict[int, Square]
 render_empty = SpecialRender(name="Empty", symbol='_')
 
 
@@ -79,7 +79,7 @@ class GameState(StrEnum):
 @dataclass(kw_only=True)
 class GameMode(PerformanceMode):
     """Play a game with the lights."""
-    maze: Maze
+    board_template: BoardTemplate
     ticks_per_second: float # !!! adjust by speed_factor
 
     def __post_init__(self) -> None:
@@ -128,7 +128,7 @@ class GameMode(PerformanceMode):
 
     def init_level(self) -> None:
         """"""
-        self.board: Board = {coord: {} for coord in sorted(self.maze)}
+        self.board: Board = {coord: {} for coord in sorted(self.board_template)}
         self.characters_by_name: dict[str, Character] = {}
         self.characters_turn_order: list[Character] = []
         self.tick: int = 0
@@ -221,9 +221,22 @@ class GameMode(PerformanceMode):
 
     def move_character(self, character: Character, coord: int) -> None:
         """Move character to coord."""
-        coord = coord % len(self.board)
         assert character.coord is not None
         del self.board[character.coord][type(character)]
         character.prior_coord = character.coord
+        coord = coord % len(self.board)
         self.place_entity(character, coord)
+
+    def remove_entity(self, entity: Entity) -> None:
+        """Remove from board."""
+        assert entity.coord is not None
+        del self.board[entity.coord][type(entity)]
+
+    def delete_entity(self, entity: Entity) -> None:
+        """Remove from board; unregister; delete."""
+        self.remove_entity(entity)
+        if isinstance(entity, Character):
+            del self.characters_by_name[entity.name]
+            self.characters_turn_order.remove(entity)
+            self.characters_turn_order.sort(key = lambda c: c.turn_priority)
 

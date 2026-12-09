@@ -21,6 +21,21 @@ class ButtonName(StrEnum):
     CORDED_A = auto()
     CORDED_B = auto()
     GAME_START = auto()
+    COLUMN_A = auto()
+    COLUMN_B = auto()
+    COLUMN_C = auto()
+    COLUMN_D = auto()
+    COLUMN_E = auto()
+
+
+column_buttons = {
+    ButtonName.COLUMN_A,
+    ButtonName.COLUMN_B,
+    ButtonName.COLUMN_C,
+    ButtonName.COLUMN_D,
+    ButtonName.COLUMN_E,
+}
+button_to_column = {b: i for i, b in enumerate(column_buttons)}
 
 
 class ControlName(StrEnum):

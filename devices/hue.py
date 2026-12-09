@@ -218,7 +218,7 @@ class HueChannel(LightChannel):
 
     def _set(
         self, 
-        brightness: int | None,
+        brightness: float | None,
         transition: float | None,
         color: Color | None,
         on: bool | None,

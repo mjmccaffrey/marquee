@@ -4,7 +4,7 @@ from devices.color import Colors
 from devices.specialparams import ChannelParams, EmulateParams
 from executor import Executor
 from . import *
-from modes.concrete.pacman import base_maze, passage_maze
+from modes.concrete.pacman import base_board, passage_board
 from schemas import ModeIndex
 
 
@@ -15,8 +15,8 @@ def define_modes(exec: Executor) -> None:
     register_pyohio_2026_presentation_modes(exec)
     register_pyohio_2026_sign_modes(exec)
 
-    exec.add_mode("pacman_12", PacManGame, maze=base_maze)
-    exec.add_mode("pacman_15", PacManGame, maze=passage_maze)
+    exec.add_mode("pacman_12", PacManGame, board=base_board)
+    exec.add_mode("pacman_15", PacManGame, board=passage_board)
     exec.add_mode("doom_12", DoomGame, passage=False)
     exec.add_mode("doom_15", DoomGame, passage=True)
 

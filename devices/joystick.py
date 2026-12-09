@@ -49,13 +49,10 @@ class Joystick(Control):
     def __post_init__(self) -> None:
         """Initialize."""
         self.reset()
-        self._switches = (
-            self.up, self.down, 
-            self.right, self.left,
-        )
-        for switch in self._switches:
-            switch.when_pressed = lambda: print(self.direction)
-            switch.when_released = lambda: print(self.direction)
+        self._switches = (self.up, self.down, self.right, self.left)
+        # for switch in self._switches:
+        #     switch.when_pressed = lambda: print(self.direction)
+        #     switch.when_released = lambda: print(self.direction)
 
     @property
     def direction(self) -> Direction:

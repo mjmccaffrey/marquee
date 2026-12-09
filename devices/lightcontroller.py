@@ -169,7 +169,7 @@ class MockLightChannel(LightChannel):
 class ChannelUpdate:
     """Desired state of a light channel."""
     channel: LightChannel
-    brightness: int | None = None
+    brightness: float | None = None
     transition: float | None = None
     color: Color | None = None
     on: bool | None = None
