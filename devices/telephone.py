@@ -26,7 +26,7 @@ class RotaryDial(Control):
         self.turn = gpiozero.Button(self.turn_pin, bounce_time=0.1)
         self.turn.when_pressed = self.turn_closed
         self.turn.when_released = self.turn_opened
-        self.pulse = gpiozero.Button(self.pulse_pin, bounce_time=0.08)
+        self.pulse = gpiozero.Button(self.pulse_pin, bounce_time=0.01)
         self.pulse.when_pressed = self.pulse_closed
         self.pulse.when_released = self.pulse_opened
         self.reset()
