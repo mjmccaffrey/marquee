@@ -14,7 +14,13 @@ Marquee Lighted Sign Project - configuration
 sudo apt update
 sudo apt install git
 
-
+* Rotary Dial
+    * Original wires, left to right
+        * Brown: dialing
+        * Green: common
+        * White: common
+        * Blue: Pulse
+        
 
 * **Ethernet Devices**
     * Raspberry Pi Zero 2
