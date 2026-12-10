@@ -24,11 +24,12 @@ class RotaryDial(Control):
     def __post_init__(self) -> None:
         """Initialize."""
         self.turn = gpiozero.Button(self.turn_pin)
-        self.turn.when_pressed = lambda: print('turn closed')
-        self.turn.when_released = lambda: print('turn opened')
+        self.turn.when_pressed = self.turn_closed
+        self.turn.when_released = self.turn_opened
         self.pulse = gpiozero.Button(self.pulse_pin)
-        self.pulse.when_pressed = lambda: print('Pulse closed')
-        self.pulse.when_released = lambda: print('Pulse opened')
+        self.pulse.when_pressed = self.pulse_closed
+        self.pulse.when_released = self.pulse_opened
+        self.reset()
         # assert not self.turn.is_active and not self.pulse.is_active
 
     @override
@@ -45,8 +46,23 @@ class RotaryDial(Control):
         self.pulse.close()
         log.info(f"RotaryDial {self} closed.")
 
-    def pulse_action(self) -> None:
+    def pulse_closed(self) -> None:
+        assert self.turn.is_active
+        self.counter += 1
+
+    def pulse_opened(self) -> None:
         assert self.turn.is_active
 
-    def turn_action(self) -> None:
-        assert self.turn.is_active
+    def turn_closed(self) -> None:
+        print('Turn started')
+
+    def turn_opened(self) -> None:
+        print('Turn ended')
+        self.value += str(self.counter)
+        self.counter = 0
+        print(f"{self.value=}")
+
+    def reset(self) -> None:
+        self.counter = 0
+        self.value = ''
+
