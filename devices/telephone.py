@@ -54,11 +54,12 @@ class RotaryDial(Control):
         assert self.turn.is_active
 
     def turn_closed(self) -> None:
-        print('Turn started')
+        print('Turn started\n')
 
     def turn_opened(self) -> None:
-        print('Turn ended')
-        self.value += str(self.counter)
+        print('Turn ended\n')
+        if self.counter:
+            self.value += str(self.counter % 10)
         self.counter = 0
         print(f"{self.value=}")
 
