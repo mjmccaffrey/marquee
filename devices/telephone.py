@@ -23,10 +23,10 @@ class RotaryDial(Control):
 
     def __post_init__(self) -> None:
         """Initialize."""
-        self.turn = gpiozero.Button(self.turn_pin, bounce_time=100)
+        self.turn = gpiozero.Button(self.turn_pin, bounce_time=0.1)
         self.turn.when_pressed = self.turn_closed
         self.turn.when_released = self.turn_opened
-        self.pulse = gpiozero.Button(self.pulse_pin, bounce_time=80)
+        self.pulse = gpiozero.Button(self.pulse_pin, bounce_time=0.08)
         self.pulse.when_pressed = self.pulse_closed
         self.pulse.when_released = self.pulse_opened
         self.reset()
